@@ -174,7 +174,7 @@ document.getElementById('m').innerHTML=`<div class="h">${o.img?`<img src="${o.im
 const kaydet=e=>{if(e&&e.target.closest('[data-sifir]'))return;try{localStorage.setItem('p4',JSON.stringify(P.map(({img,...a})=>a)))}catch(e){}};
 try{(JSON.parse(localStorage.getItem('p4'))||[]).forEach((a,i)=>Object.assign(P[i],a))}catch(e){}
 // oyundan acilinca eklenti adi ve rolu adres satirinda gonderir
-try{const q=new URLSearchParams(location.search),a=q.get('ad');if(a){P[0].ad=a.replace(/[<>&"']/g,'').slice(0,32);P[0].rol=['Oyuncu','VIP','SüperVIP','Yetkili','Kurucu'][+q.get('rol')]||'Oyuncu';delete P[0].img;delete P[0].uye}}catch(e){}
+try{const q=new URLSearchParams(location.search),a=q.get('ad');if(a){P[0].ad=a.replace(/[<>&"']/g,'').slice(0,32);P[0].rol=['Oyuncu','VIP','SüperVIP','Yetkili','Kurucu'][+q.get('rol')]||'Oyuncu';delete P[0].img;delete P[0].uye;if(q.has('coin'))P[0].coin=Math.max(0,parseInt(q.get('coin'))||0);if(q.has('les'))P[0].les=Math.max(0,parseInt(q.get('les'))||0)}}catch(e){}
 document.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,o=P[u];msg='';if(donuyor)return;if('spin'in d){cevir(o);return}
 if(d.s)s=d.s;if(d.set)set=+d.set;if(d.sure)sure=+d.sure;if('kutu'in d){const c=10+Math.floor(Math.random()*41);o.coin+=c;o.kutu=1;msg='Kutudan '+c+' coin çıktı.'}if(d.al){const [ad,f]=d.al.split(':');if(o.coin>=+f&&!sahip(o,ad)){o.coin-=+f;msg=ad+' satın alındı.';
 if(ad=='XP Boost'){o.boost=1;msg+=' Artık her öldürme 20 XP.'}
